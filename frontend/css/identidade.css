@@ -1,0 +1,284 @@
+/* ========================================
+   CENTRO HOSPITALAR AURORA
+   Identidade visual, alas e setores
+   ======================================== */
+
+/* ---------- Marca ---------- */
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+.marca-simbolo {
+  display: grid;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  font-size: 26px;
+  background: linear-gradient(140deg, var(--rosa), var(--azul-bebe));
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(233, 166, 196, 0.45);
+}
+
+.marca-texto h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+.marca-texto p {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+/* Cabeçalho das telas internas */
+header .marca-texto h1 {
+  color: var(--branco);
+}
+
+header .marca-texto p {
+  color: #f7e6f4;
+}
+
+/* Login */
+.login-container {
+  max-width: 430px;
+  border-top: 6px solid transparent;
+  border-image: linear-gradient(90deg, var(--rosa), var(--azul-bebe)) 1;
+  border-radius: 20px;
+}
+
+.login-container .marca {
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.login-container .marca-simbolo {
+  width: 62px;
+  height: 62px;
+  font-size: 30px;
+}
+
+.login-container .marca-texto h1 {
+  color: var(--vinho);
+  font-size: 1.5rem;
+}
+
+.login-container .marca-texto p {
+  color: var(--texto-suave);
+  letter-spacing: 1.2px;
+}
+
+.login-container .sub {
+  margin: 0 0 6px;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+/* Botão Sair do cabeçalho (telas com estilo próprio) */
+.btn-sair-cabecalho {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-sair-cabecalho:hover {
+  background: rgba(255, 255, 255, 0.34) !important;
+}
+
+/* ---------- Alas (setores) ---------- */
+
+.ala-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ala-mulher {
+  color: #8f4a6d;
+  background: var(--rosa-claro);
+  border-color: #f5cfdd;
+}
+
+.ala-infantil {
+  color: #5b4290;
+  background: var(--lilas-claro);
+  border-color: #ddcff5;
+}
+
+/* Cartões das alas */
+.alas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.ala-card {
+  padding: 18px 20px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-left: 6px solid var(--rosa);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.ala-card.ala-infantil-card {
+  border-left-color: var(--lilas);
+}
+
+.ala-card h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: var(--vinho);
+}
+
+.ala-card .ala-sub {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.ala-numeros {
+  display: flex;
+  gap: 18px;
+}
+
+.ala-numeros div {
+  display: flex;
+  flex-direction: column;
+}
+
+.ala-numeros strong {
+  font-size: 1.45rem;
+  color: var(--vinho);
+}
+
+.ala-numeros span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--texto-suave);
+}
+
+/* Seleção de setor no formulário */
+.seletor-setor {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .seletor-setor {
+    grid-template-columns: 1fr;
+  }
+}
+
+.seletor-setor label {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 11px 12px;
+  font-size: 0.84rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--branco);
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.seletor-setor label:hover {
+  border-color: #e3cdf0;
+}
+
+.seletor-setor input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A pílula de sessão do topo não pode cobrir os botões do cabeçalho */
+header .nav-user,
+header .botoes {
+  padding-right: 190px;
+}
+
+@media (max-width: 900px) {
+  header .nav-user,
+  header .botoes {
+    padding-right: 0;
+  }
+}
+
+.seletor-setor label small {
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.seletor-setor input:checked + .seletor-titulo {
+  color: var(--rosa-escuro);
+}
+
+.seletor-setor label:has(input:checked) {
+  border-color: var(--rosa);
+  background: var(--rosa-claro);
+  box-shadow: 0 4px 14px rgba(233, 166, 196, 0.3);
+}
+
+.seletor-setor label[data-ala="pediatria"]:has(input:checked) {
+  border-color: var(--lilas);
+  background: var(--lilas-claro);
+  box-shadow: 0 4px 14px rgba(185, 163, 227, 0.28);
+}
+
+/* ---------- TV das chamadas ---------- */
+
+body.pagina-tv {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(233, 166, 196, 0.5), transparent 48%),
+    radial-gradient(circle at 90% 100%, rgba(185, 163, 227, 0.5), transparent 48%),
+    linear-gradient(150deg, #7d5f95, #a787bd 55%, #d9b9d8);
+}
+
+/* ---------- Impressão ---------- */
+
+@media print {
+  header,
+  .btn-atualizar,
+  .btn-voltar {
+    display: none !important;
+  }
+}

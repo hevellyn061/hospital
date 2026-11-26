@@ -1,0 +1,12 @@
+[
+  {
+    "arquivo": "frontend/js/api.js",
+    "antigo": "        if (pintarUsuario(logado)) {\n            return;\n        }\n\n        document.body.appendChild(barra);\n    }",
+    "novo": "        // Telas que já têm o usuário e o botão Sair no cabeçalho\n        // não recebem a pílula flutuante.\n        if (pintarUsuario(logado)) {\n            return;\n        }\n\n        // Se a tela já tem o próprio botão Sair, a barra fica só com o nome\n        if (document.querySelector(\"header .btn-nav, header button[onclick*='sair']\")) {\n            barra.querySelector(\".btn-sair\")\n                .style.display = \"none\";\n        }\n\n        document.body.appendChild(barra);\n    }"
+  },
+  {
+    "arquivo": "frontend/triagem.html",
+    "antigo": "    <div class=\"botoes\">\n      <button type=\"button\" onclick=\"abrirTV()\">📺 Abrir TV</button>",
+    "novo": "    <div class=\"botoes\">\n      <button type=\"button\" class=\"btn-sair-cabecalho\"\n              onclick=\"Api.sair()\">Sair</button>\n      <button type=\"button\" onclick=\"abrirTV()\">📺 Abrir TV</button>"
+  }
+]

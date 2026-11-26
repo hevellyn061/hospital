@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro Hospitalar Aurora | Administração</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/identidade.css">
+
+    <style>
+        .campo-senha {
+            position: relative;
+        }
+
+        .campo-senha input {
+            width: 100%;
+            padding-right: 75px;
+        }
+
+        .btn-mostrar {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: #0878b9;
+            font-weight: bold;
+        }
+
+        .mensagem {
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav-brand marca">
+        <span class="marca-simbolo">🌸</span>
+        <div class="marca-texto">
+            <h1>Centro Hospitalar Aurora</h1>
+            <p>Painel administrativo</p>
+        </div>
+    </div>
+
+    <div class="nav-user">
+        <a href="almoxarifado.html" class="btn-nav">
+            📦 Almoxarifado
+        </a>
+
+        <a href="index.html" class="btn-nav">Sair</a>
+    </div>
+</header>
+
+<main>
+
+    <section>
+        <div class="card-header">
+            <div>
+                <h2>🏥 Alas do hospital</h2>
+                <p>
+                    Ginecologia e Obstetrícia atendem na Ala da Mulher;
+                    Pediatria, na Ala Infantil.
+                </p>
+            </div>
+        </div>
+
+        <div class="alas-grid" id="alas-grid">
+            <div class="ala-card">
+                <h3>🌸 Ginecologia</h3>
+                <p class="ala-sub">Ala da Mulher</p>
+                <div class="ala-numeros">
+                    <div><strong id="ala-ginecologia-pacientes">0</strong><span>pacientes</span></div>
+                    <div><strong id="ala-ginecologia-fila">0</strong><span>na fila</span></div>
+                </div>
+            </div>
+
+            <div class="ala-card">
+                <h3>🤰 Obstetrícia</h3>
+                <p class="ala-sub">Ala da Mulher</p>
+                <div class="ala-numeros">
+                    <div><strong id="ala-obstetricia-pacientes">0</strong><span>pacientes</span></div>
+                    <div><strong id="ala-obstetricia-fila">0</strong><span>na fila</span></div>
+                </div>
+            </div>
+
+            <div class="ala-card ala-infantil-card">
+                <h3>👶 Pediatria</h3>
+                <p class="ala-sub">Ala Infantil</p>
+                <div class="ala-numeros">
+                    <div><strong id="ala-pediatria-pacientes">0</strong><span>pacientes</span></div>
+                    <div><strong id="ala-pediatria-fila">0</strong><span>na fila</span></div>
+                </div>
+            </div>
+        </div>
+
+        <p id="alas-mensagem" class="mensagem" role="status"></p>
+    </section>
+
+    <section>
+        <div class="card-header">
+            <div>
+                <h2>📊 Visão geral</h2>
+                <p>Resumo do hospital e do estoque do almoxarifado.</p>
+            </div>
+
+            <button type="button" id="btn-atualizar-painel" class="btn-atualizar">
+                🔄 Atualizar
+            </button>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon purple">🏥</div>
+                <div>
+                    <div class="stat-value" id="resumo-pacientes">0</div>
+                    <div class="stat-label">Pacientes no hospital</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">🛏️</div>
+                <div>
+                    <div class="stat-value" id="resumo-internados">0</div>
+                    <div class="stat-label">Internados</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">📢</div>
+                <div>
+                    <div class="stat-value" id="resumo-fila">0</div>
+                    <div class="stat-label">Na fila de chamada</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">💊</div>
+                <div>
+                    <div class="stat-value" id="resumo-medicamentos">0</div>
+                    <div class="stat-label">Medicamentos no estoque</div>
+                </div>
+            </div>
+        </div>
+
+        <p id="painel-mensagem" class="mensagem" role="status"></p>
+    </section>
+
+    <section>
+        <div class="card-header">
+            <div>
+                <h2>📦 Almoxarifado</h2>
+                <p>
+                    Estoque em tempo real. O médico dá baixa automática
+                    ao prescrever um medicamento.
+                </p>
+            </div>
+
+            <a href="almoxarifado.html" class="btn-atualizar">
+                Abrir tela do almoxarifado
+            </a>
+        </div>
+
+        <div class="alerta-estoque" id="alerta-estoque" style="display:none;">
+            <strong>⚠ Atenção!</strong>
+            <span id="alerta-estoque-texto"></span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicamento</th>
+                        <th>Categoria</th>
+                        <th>Quantidade</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+
+                <tbody id="estoque-tbody">
+                    <tr>
+                        <td colspan="4">Carregando estoque...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="estoque-mensagem" class="mensagem" role="status"></p>
+    </section>
+
+    <section>
+        <h2>👤 Cadastro de usuários</h2>
+        <p class="sub">Cadastre os funcionários e defina o setor de acesso.</p>
+
+        <form id="form-usuario">
+
+            <label for="usuario">Nome de usuário</label>
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Digite o nome de usuário"
+                required
+                maxlength="50"
+                autocomplete="off"
+            >
+
+            <label for="senha">Senha de acesso</label>
+
+            <div class="campo-senha">
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Digite a senha de acesso"
+                    required
+                    minlength="1"
+                    autocomplete="new-password"
+                >
+
+                <button
+                    type="button"
+                    class="btn-mostrar"
+                    id="mostrar-senha"
+                >
+                    Mostrar
+                </button>
+            </div>
+
+            <label for="tipo">Setor</label>
+            <select id="tipo" name="tipo" required>
+                <option value="">Selecione o setor</option>
+                <option value="admin">Administração</option>
+                <option value="atendimento">Atendimento</option>
+                <option value="triagem">Triagem</option>
+                <option value="medico">Médico</option>
+                <option value="almoxarifado">Almoxarifado</option>
+            </select>
+
+            <div class="acoes">
+                <button
+                    type="submit"
+                    class="btn-sucesso"
+                    id="btn-cadastrar"
+                >
+                    Cadastrar usuário
+                </button>
+            </div>
+
+            <div
+                id="mensagem"
+                class="mensagem"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+        </form>
+    </section>
+
+    <section>
+        <div class="card-header">
+            <div>
+                <h2>📋 Usuários cadastrados</h2>
+                <p>Visualize os usuários e seus respectivos setores.</p>
+            </div>
+
+            <button type="button" id="btn-atualizar" class="sec">
+                Atualizar lista
+            </button>
+        </div>
+
+        <div id="lista-mensagem" class="mensagem"></div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Usuário</th>
+                        <th>Setor</th>
+                    </tr>
+                </thead>
+
+                <tbody id="usuarios-tbody">
+                    <tr>
+                        <td colspan="2">Carregando usuários...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="js/api.js"></script>
+
+<script>
+Api.proteger("admin.html");
+
+const formUsuario = document.getElementById("form-usuario");
+const mensagem = document.getElementById("mensagem");
+const listaMensagem = document.getElementById("lista-mensagem");
+const usuariosTbody = document.getElementById("usuarios-tbody");
+const btnCadastrar = document.getElementById("btn-cadastrar");
+const btnAtualizar = document.getElementById("btn-atualizar");
+
+const campoSenha = document.getElementById("senha");
+const btnMostrarSenha = document.getElementById("mostrar-senha");
+
+const nomesSetores = {
+    admin: "Administração",
+    atendimento: "Atendimento",
+    triagem: "Triagem",
+    medico: "Médico",
+    almoxarifado: "Almoxarifado"
+};
+
+function mostrarMensagem(elemento, texto, tipo) {
+    elemento.textContent = texto;
+    elemento.className = "mensagem " + tipo;
+}
+
+// ==================================================
+// PAINEL DO ALMOXARIFADO (conectado ao estoque)
+// ==================================================
+
+const estoqueTbody = document.getElementById("estoque-tbody");
+const estoqueMensagem = document.getElementById("estoque-mensagem");
+const painelMensagem = document.getElementById("painel-mensagem");
+
+const rotulosEstoque = {
+    normal: "Normal",
+    baixo: "Estoque baixo",
+    esgotado: "Esgotado"
+};
+
+// Quantos pacientes e quantos na fila em cada ala
+async function carregarAlas() {
+    const mensagem = document.getElementById("alas-mensagem");
+
+    try {
+        const alas = await Api.requisicao("/alas");
+
+        alas.forEach(ala => {
+            const pacientes = document.getElementById(
+                "ala-" + ala.setor + "-pacientes"
+            );
+
+            const fila = document.getElementById(
+                "ala-" + ala.setor + "-fila"
+            );
+
+            if (pacientes) pacientes.textContent = ala.pacientes;
+            if (fila) fila.textContent = ala.fila;
+        });
+
+        mensagem.textContent = "";
+    } catch (erro) {
+        mensagem.textContent = "Não foi possível carregar as alas: " + erro.message;
+        mensagem.className = "mensagem mensagem-erro";
+    }
+}
+
+async function carregarPainel() {
+    const botao = document.getElementById("btn-atualizar-painel");
+
+    botao.disabled = true;
+    painelMensagem.textContent = "Carregando...";
+
+    try {
+        const resumo = await Api.requisicao("/admin/resumo");
+
+        document.getElementById("resumo-pacientes").textContent =
+            resumo.pacientesNoHospital;
+
+        document.getElementById("resumo-internados").textContent =
+            resumo.internados;
+
+        document.getElementById("resumo-fila").textContent = resumo.fila;
+
+        document.getElementById("resumo-medicamentos").textContent =
+            resumo.medicamentos;
+
+        painelMensagem.textContent = "";
+    } catch (erro) {
+        painelMensagem.textContent = erro.message;
+        painelMensagem.className = "mensagem mensagem-erro";
+    } finally {
+        botao.disabled = false;
+    }
+}
+
+async function carregarEstoque() {
+    estoqueTbody.innerHTML = `
+        <tr>
+            <td colspan="4">Carregando estoque...</td>
+        </tr>
+    `;
+
+    try {
+        const dados = await Api.requisicao("/admin/estoque");
+
+        estoqueTbody.replaceChildren();
+
+        const alerta = document.getElementById("alerta-estoque");
+        const alertaTexto = document.getElementById("alerta-estoque-texto");
+
+        if (dados.esgotados || dados.baixos) {
+            const partes = [];
+
+            if (dados.esgotados) {
+                partes.push(
+                    dados.esgotados + " medicamento(s) esgotado(s)"
+                );
+            }
+
+            if (dados.baixos) {
+                partes.push(
+                    dados.baixos + " com estoque baixo (10 ou menos)"
+                );
+            }
+
+            alertaTexto.textContent = partes.join(" e ") + ".";
+            alerta.style.display = "block";
+        } else {
+            alerta.style.display = "none";
+        }
+
+        if (!dados.estoque.length) {
+            estoqueTbody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="texto-vazio">
+                        Nenhum medicamento cadastrado no almoxarifado.
+                    </td>
+                </tr>
+            `;
+
+            estoqueMensagem.textContent = "";
+            return;
+        }
+
+        dados.estoque.forEach(item => {
+            const linha = document.createElement("tr");
+
+            const nome = document.createElement("td");
+            nome.textContent = item.nome;
+
+            const categoria = document.createElement("td");
+            categoria.textContent = item.categoria || "—";
+
+            const quantidade = document.createElement("td");
+            quantidade.textContent =
+                item.quantidade + " " + (item.unidade || "");
+
+            const situacao = document.createElement("td");
+            const etiqueta = document.createElement("span");
+
+            etiqueta.className = "etiqueta " +
+                (item.situacao === "normal"
+                    ? "etiqueta-verde"
+                    : item.situacao === "baixo"
+                        ? "etiqueta-amarela"
+                        : "etiqueta-vermelha");
+
+            etiqueta.textContent =
+                rotulosEstoque[item.situacao] || item.situacao;
+
+            situacao.appendChild(etiqueta);
+
+            linha.append(nome, categoria, quantidade, situacao);
+            estoqueTbody.appendChild(linha);
+        });
+
+        estoqueMensagem.textContent =
+            `${dados.totalItens} tipo(s) de medicamento — ` +
+            `${dados.totalUnidades} unidade(s) no total.`;
+        estoqueMensagem.className = "mensagem";
+
+    } catch (erro) {
+        estoqueTbody.innerHTML = `
+            <tr>
+                <td colspan="4" class="texto-vazio">
+                    Erro ao carregar o estoque.
+                </td>
+            </tr>
+        `;
+
+        estoqueMensagem.textContent = erro.message;
+        estoqueMensagem.className = "mensagem mensagem-erro";
+    }
+}
+
+async function atualizarPainel() {
+    await Promise.all([carregarPainel(), carregarEstoque(), carregarAlas()]);
+}
+
+document.getElementById("btn-atualizar-painel")
+    .addEventListener("click", atualizarPainel);
+
+atualizarPainel();
+
+// Mostrar ou ocultar senha
+btnMostrarSenha.addEventListener("click", function() {
+    if (campoSenha.type === "password") {
+        campoSenha.type = "text";
+        btnMostrarSenha.textContent = "Ocultar";
+    } else {
+        campoSenha.type = "password";
+        btnMostrarSenha.textContent = "Mostrar";
+    }
+});
+
+// Cadastrar usuário
+formUsuario.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const usuario = document.getElementById("usuario").value.trim();
+    const senha = campoSenha.value;
+    const tipo = document.getElementById("tipo").value;
+
+    if (!usuario || !senha.trim() || !tipo) {
+        mostrarMensagem(
+            mensagem,
+            "Preencha todos os campos.",
+            "mensagem-erro"
+        );
+        return;
+    }
+
+    btnCadastrar.disabled = true;
+    btnCadastrar.textContent = "Cadastrando...";
+
+    try {
+        const dados = await Api.requisicao("/usuarios", {
+            metodo: "POST",
+            dados: {
+                usuario,
+                senha,
+                tipo
+            }
+        });
+
+        mostrarMensagem(
+            mensagem,
+            dados.mensagem || "Usuário cadastrado com sucesso!",
+            "mensagem-sucesso"
+        );
+
+        formUsuario.reset();
+
+        campoSenha.type = "password";
+        btnMostrarSenha.textContent = "Mostrar";
+
+        await carregarUsuarios();
+
+    } catch (erro) {
+        mostrarMensagem(
+            mensagem,
+            erro.message || "Erro ao conectar com o servidor.",
+            "mensagem-erro"
+        );
+    } finally {
+        btnCadastrar.disabled = false;
+        btnCadastrar.textContent = "Cadastrar usuário";
+    }
+});
+
+// Carregar usuários
+async function carregarUsuarios() {
+    usuariosTbody.innerHTML = `
+        <tr>
+            <td colspan="2">Carregando usuários...</td>
+        </tr>
+    `;
+
+    try {
+        const usuarios = await Api.requisicao("/usuarios");
+
+        if (!Array.isArray(usuarios)) {
+            throw new Error("Resposta inválida do servidor.");
+        }
+
+        usuariosTbody.innerHTML = "";
+        listaMensagem.textContent = "";
+
+        if (usuarios.length === 0) {
+            usuariosTbody.innerHTML = `
+                <tr>
+                    <td colspan="2">Nenhum usuário cadastrado.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        usuarios.forEach(usuario => {
+            const linha = document.createElement("tr");
+
+            const colunaUsuario = document.createElement("td");
+            colunaUsuario.textContent = usuario.usuario;
+
+            const colunaSetor = document.createElement("td");
+            colunaSetor.textContent =
+                nomesSetores[usuario.tipo] || usuario.tipo;
+
+            linha.appendChild(colunaUsuario);
+            linha.appendChild(colunaSetor);
+
+            usuariosTbody.appendChild(linha);
+        });
+
+    } catch (erro) {
+        usuariosTbody.innerHTML = `
+            <tr>
+                <td colspan="2">Erro ao carregar usuários.</td>
+            </tr>
+        `;
+
+        mostrarMensagem(
+            listaMensagem,
+            erro.message || "Verifique se o servidor está funcionando.",
+            "mensagem-erro"
+        );
+    }
+}
+
+// Atualizar lista
+btnAtualizar.addEventListener("click", carregarUsuarios);
+
+// Carregar ao abrir a página
+carregarUsuarios();
+</script>
+
+</body>
+</html>
